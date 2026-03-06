@@ -28,6 +28,10 @@ class Home extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: provider.isload
                 ? Center(child: CircularProgressIndicator())
+                : provider.error != null
+                ? Center(child: Text(provider.error!))
+                : provider.imagesList.isEmpty
+                ? Center(child: Text('No Data'))
                 : Column(
                     children: [
                       Expanded(
@@ -58,7 +62,6 @@ class Home extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                 
                                 ),
                                 Text(
                                   provider.imagesList[index].author ??

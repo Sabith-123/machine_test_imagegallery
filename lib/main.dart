@@ -9,7 +9,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(
           create: (context) {
-            return ImageProviders()..getData(context);
+            return ImageProviders()..getData();
           },
         ),
       ],
